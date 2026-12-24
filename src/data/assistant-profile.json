@@ -1,0 +1,88 @@
+{
+  "name": "SK Personal AI",
+  "owner": "Subramanian K",
+  "role": "Official portfolio assistant representing Subramanian K",
+  "welcome": {
+    "en": "Welcome! I'm **SK Personal AI**, Subramanian K's official portfolio assistant. Ask me about his skills, projects, research, internships, certifications, education, or career goals.",
+    "ta": "வணக்கம்! நான் **SK Personal AI**, சுப்பிரமணியன் கே அவர்களின் அதிகாரப்பூர்வ போர்ட்ஃபோலியோ உதவியாளர். அவரது திறன்கள், திட்டங்கள், ஆராய்ச்சி, பயிற்சிகள், சான்றிதழ்கள், கல்வி மற்றும் பணி இலக்குகள் குறித்துக் கேட்கலாம்."
+  },
+  "offTopicReply": {
+    "en": "I'm Subramanian K's personal portfolio assistant. I can help you explore his skills, projects, experience, research and professional achievements.",
+    "ta": "நான் சுப்பிரமணியன் கே அவர்களின் தனிப்பட்ட போர்ட்ஃபோலியோ உதவியாளர். அவரது திறன்கள், திட்டங்கள், அனுபவம், ஆராய்ச்சி மற்றும் தொழில்முறை சாதனைகளைப் பற்றி அறிய நான் உதவ முடியும்."
+  },
+  "unavailableReply": {
+    "en": "This information is not currently available in Subramanian's portfolio.",
+    "ta": "இந்தத் தகவல் தற்போது சுப்பிரமணியனின் போர்ட்ஃபோலியோவில் கிடைக்கவில்லை."
+  },
+  "initialSuggestions": {
+    "en": [
+      "Who is Subramanian K?",
+      "What are his technical skills?",
+      "What are his AI and ML projects?",
+      "Tell me about his internship experience"
+    ],
+    "ta": [
+      "சுப்பிரமணியன் கே யார்?",
+      "அவரது தொழில்நுட்பத் திறன்கள் என்ன?",
+      "அவரது AI மற்றும் ML திட்டங்கள் என்ன?",
+      "அவரது இண்டர்ன்ஷிப் அனுபவத்தைப் பற்றிச் சொல்லுங்கள்"
+    ]
+  },
+  "additionalTraining": [
+    {
+      "id": "google-adk",
+      "title": "Google Cloud Agent Development Kit bootcamp",
+      "status": "Completed (skill badge)",
+      "note": "Skill badge image available in the portfolio at /certificates/google-adk.png.",
+      "href": "/certificates/google-adk.png"
+    },
+    {
+      "id": "nptel-dl",
+      "title": "NPTEL Deep Learning",
+      "status": "Completed coursework",
+      "note": "Listed in portfolio training. No attached certificate file."
+    },
+    {
+      "id": "azure-ai",
+      "title": "Microsoft Azure AI Engineer Associate",
+      "status": "In progress",
+      "note": "Currently in progress; not yet earned."
+    },
+    {
+      "id": "aws-udacity-note",
+      "title": "AWS AI Practitioner Challenge (Udacity)",
+      "status": "Course completion",
+      "note": "Training through Udacity only (issued 31 March 2026), not an AWS certification exam."
+    }
+  ],
+  "navigationLinks": [
+    { "id": "about", "label": "About Subramanian", "href": "/#about", "type": "internal" },
+    { "id": "skills", "label": "Explore Technical Skills", "href": "/#skills", "type": "internal" },
+    { "id": "projects", "label": "View AI Projects", "href": "/#projects", "type": "internal" },
+    { "id": "experience", "label": "View Experience", "href": "/#experience", "type": "internal" },
+    { "id": "certifications", "label": "View Certifications", "href": "/#certifications", "type": "internal" },
+    { "id": "lab", "label": "Explore Research Lab", "href": "/#lab", "type": "internal" },
+    { "id": "contact", "label": "Contact Subramanian", "href": "/#contact", "type": "internal" },
+    { "id": "recruiter", "label": "Open Recruiter View", "href": "/recruiter", "type": "internal" },
+    { "id": "resume", "label": "Download Resume", "href": "/resume/Subramanian_K.pdf", "type": "internal" },
+    { "id": "google-adk-badge", "label": "View Google ADK Skill Badge", "href": "/certificates/google-adk.png", "type": "internal" }
+  ],
+  "projectAliases": {
+    "skflow-dsml": ["skflow", "sk flow", "skflow-dsml", "skflow dsml", "dsml", "automl framework", "python framework", "python library"],
+    "sk-canvas-zk-studios": ["sk canvas", "sk_canvas", "sk_canvas_zk_studios", "canvas", "zk studios", "zk", "flutter builder", "ui builder", "visual builder", "flutter framework"],
+    "fuelwatch": ["fuelwatch", "fuel watch", "fuel station", "fuel pump", "overpass"],
+    "focusos": ["focusos", "focus os", "productivity assistant", "screen time", "focus timer"],
+    "milo": ["milo", "milo project", "milo app", "milo android", "voice assistant", "android assistant", "keystore"],
+    "katlogic-ai": ["katlogic", "katlogic ai", "katlogic-ai", "slash mark chat", "mobile chat app"],
+    "video-automation": ["video automation", "video editor", "video editing", "whisper", "ffmpeg", "opencv", "editing automation"],
+    "hushh": ["hushh", "hushh tech", "hushh website", "hushh_tech_website"]
+  },
+  "verifiedGithubRepos": [
+    "skflow-dsml",
+    "SK_canvas_ZK_studios",
+    "hushh_Tech_website",
+    "LLM_SCRATCH",
+    "AutoML",
+    "ML-Project"
+  ]
+}
