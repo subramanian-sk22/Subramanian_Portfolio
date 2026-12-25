@@ -28,6 +28,13 @@ test("intro, skip and session persistence", async ({ page }) => {
   await page.locator('[aria-label="Enable sound"]').click();
   await page.locator('[aria-label="Mute sound"]').click();
   await expect(page.locator(".portrait img")).toBeVisible();
+  await page.evaluate(() => sessionStorage.removeItem("skIntro"));
+  await page.reload();
+  await expect(page.locator(".intro")).toHaveCount(0, { timeout: 5000 });
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  await expect(page.locator("[inert]")).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.waitForFunction(() => window.scrollY > 0);
 });
 test("projects, previews, architecture, filters and recruiter view", async ({
   page,

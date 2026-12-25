@@ -149,12 +149,10 @@ export default function Shell({
     setLight(document.documentElement.dataset.theme === "light");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setPause(reduced);
-    let timer: number | undefined;
     try {
       if (!reduced && !location.hash && !sessionStorage.skIntro) {
         sessionStorage.skIntro = "1";
         setIntro(true);
-        timer = window.setTimeout(() => setIntro(false), 2500);
       }
     } catch {}
     const open = () => setPanel("chat");
@@ -206,13 +204,17 @@ export default function Shell({
     window.addEventListener("keydown", key);
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
-      clearTimeout(timer);
       io.disconnect();
       window.removeEventListener("ask-sk-ai", open);
       window.removeEventListener("keydown", key);
       window.removeEventListener("scroll", scroll);
     };
   }, []);
+  useEffect(() => {
+    if (!intro) return;
+    const timer = window.setTimeout(() => setIntro(false), 2500);
+    return () => clearTimeout(timer);
+  }, [intro]);
   useEffect(() => {
     if (!pause && !intro) {
       const t = setInterval(
@@ -289,7 +291,13 @@ export default function Shell({
   return (
     <div className={pause ? "paused" : ""}>
       {intro && (
-        <div className="intro">
+        <div
+          className="intro"
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget && e.animationName === "exit")
+              setIntro(false);
+          }}
+        >
           <div>
             <Logo />
             <div className="loader" />

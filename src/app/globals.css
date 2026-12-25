@@ -745,6 +745,8 @@ small,
   to {
     opacity: 0;
     transform: scale(1.075);
+    visibility: hidden;
+    pointer-events: none;
   }
 }
 @keyframes flash {
