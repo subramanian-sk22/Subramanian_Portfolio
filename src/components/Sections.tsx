@@ -404,6 +404,22 @@ export function Contact() {
             if (busy) return;
             const f = e.currentTarget,
               values = Object.fromEntries(new FormData(f));
+            const organization = String(values.organization || "").trim();
+            const fallbackHref =
+              "mailto:" +
+              profile.email +
+              "?subject=" +
+              encodeURIComponent("Portfolio · " + String(values.purpose || "")) +
+              "&body=" +
+              encodeURIComponent(
+                [
+                  "Name: " + String(values.name || "").trim(),
+                  "Email: " + String(values.email || "").trim(),
+                  ...(organization ? ["Organization: " + organization] : []),
+                  "",
+                  String(values.message || "").trim(),
+                ].join("\n"),
+              );
             done(false);
             wait(true);
             set("Sending…");
@@ -421,21 +437,7 @@ export function Contact() {
               const json = await res.json();
               if (!res.ok) {
                 set(json.error);
-                mailto(
-                  "mailto:" +
-                    profile.email +
-                    "?subject=" +
-                    encodeURIComponent(String(values.purpose)) +
-                    "&body=" +
-                    encodeURIComponent(
-                      [
-                        values.name,
-                        values.email,
-                        values.organization,
-                        values.message,
-                      ].join("\n"),
-                    ),
-                );
+                mailto(fallbackHref);
                 return;
               }
               set("Waiting for delivery confirmation…");
@@ -457,12 +459,15 @@ export function Contact() {
                 }
                 if (receipt.failed) {
                   set("Delivery failed. Please contact me directly by email.");
+                  mailto(fallbackHref);
                   return;
                 }
               }
               set("Message submitted. Delivery is still unconfirmed.");
+              mailto(fallbackHref);
             } catch {
               set("Unable to confirm delivery. Please contact me by email.");
+              mailto(fallbackHref);
             } finally {
               wait(false);
             }
