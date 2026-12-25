@@ -3,7 +3,7 @@ export const profile = {
   email: "subramaniangkss.sk@gmail.com",
   location: "Tamil Nadu, India",
   github: "subramanian-sk22",
-  linkedin: "www.linkedin.com/in/subramanian-sk22",
+  linkedin: "https://www.linkedin.com/in/subramanian-sk22",
   resume: "/resume/Subramanian_K.pdf",
   roles: [
     "AI Engineer.",
@@ -22,11 +22,11 @@ export const profile = {
     "I enjoy working across the entire development process, from understanding a problem and designing the architecture to building, testing and improving the final application.",
     "My long-term goal is to become an AI Engineer who develops reliable, scalable and meaningful intelligent systems.",
   ],
-  quote: "I want to build software that makes difficult things feel simple.",
+  quote: "I want to build software that makes difficult things feel simple and unique  .",
   facts: {
     "Based in": "Tamil Nadu, India",
     Education: "B.Tech AI & DS",
-    "Primary language": "Python",
+    "Primary language": "Python , Java",
     "Currently exploring": "AI agents, RAG and MLOps",
     "Career interests": "AI, software engineering and cloud",
     "Beyond coding": "Chess and technical writing",
@@ -92,9 +92,9 @@ export const education = [
   ],
 ];
 export const awards = [
-  "Hackathon · ML and generative AI application · 50+ teams",
-  "Paper presentation · Generative AI computing · 75+ teams",
-  "Model presentation · Learn Fun · 50+ teams",
+  " Winner in Hackathon · ML and generative AI application · 50+ teams",
+  " Winner Paper presentation · Generative AI computing · 75+ teams",
+  " Winner Model presentation · Learn Fun · 50+ teams",
 ];
 export const lab = [
   [
