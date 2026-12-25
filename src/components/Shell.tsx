@@ -19,7 +19,7 @@ import {
   Play,
   Globe2,
 } from "lucide-react";
-import { Logo, Socials, Orb, ask } from "./common";
+import { Logo, Socials, Orb, ask, useScrollLock } from "./common";
 import { profile } from "@/data/profile";
 const Tools = dynamic(() => import("./Tools"));
 const Assistant = dynamic(() => import("./Assistant"));
@@ -137,6 +137,7 @@ export default function Shell({
     [active, setActive] = useState("home");
   const audio = useRef<AudioContext | null>(null),
     header = useRef<HTMLElement>(null);
+  useScrollLock(intro || menu);
   function theme() {
     const next = light ? "dark" : "light";
     document.documentElement.dataset.theme = next;
@@ -212,9 +213,33 @@ export default function Shell({
   }, []);
   useEffect(() => {
     if (!intro) return;
+    document.body.classList.add("introActive");
     const timer = window.setTimeout(() => setIntro(false), 2500);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      document.body.classList.remove("introActive");
+    };
   }, [intro]);
+  useEffect(() => {
+    function onAnchorClick(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (document.body.classList.contains("scrollLock")) return;
+      const anchor = (e.target as Element | null)?.closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || href.length < 2) return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      if (location.hash !== href) history.pushState(null, "", href);
+      target.scrollIntoView({ behavior: pause ? "auto" : "smooth" });
+    }
+    document.addEventListener("click", onAnchorClick);
+    return () => document.removeEventListener("click", onAnchorClick);
+  }, [pause]);
   useEffect(() => {
     if (!pause && !intro) {
       const t = setInterval(

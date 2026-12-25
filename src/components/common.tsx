@@ -2,6 +2,18 @@
 import { useEffect, useRef } from "react";
 import { X, Mail } from "lucide-react";
 import { github, profile } from "@/data/profile";
+let scrollLocks = 0;
+export function useScrollLock(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    scrollLocks += 1;
+    document.body.classList.add("scrollLock");
+    return () => {
+      scrollLocks = Math.max(0, scrollLocks - 1);
+      if (scrollLocks === 0) document.body.classList.remove("scrollLock");
+    };
+  }, [active]);
+}
 export function Modal({
   title,
   close,
@@ -14,6 +26,7 @@ export function Modal({
   cls?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  useScrollLock(true);
   useEffect(() => {
     const d = ref.current!;
     d.showModal();
