@@ -3,7 +3,7 @@ export const profile = {
   email: "subramaniangkss.sk@gmail.com",
   location: "Tamil Nadu, India",
   github: "subramanian-sk22",
-  linkedin: "https://www.linkedin.com/in/subramanian-sk",
+  linkedin: "www.linkedin.com/in/subramanian-sk22",
   resume: "/resume/Subramanian_K.pdf",
   roles: [
     "AI Engineer.",
